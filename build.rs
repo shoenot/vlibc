@@ -65,7 +65,8 @@ fn main() {
         let mut clang = Command::new("clang");
         clang
             .args(&flags)
-            .args(["-Wall", "-Wextra"])
+            // musl's own build doesn't use -Wextra, and qsort.c and strstr.c compare signed and unsigned lengths
+            .args(["-Wall", "-Wextra", "-Wno-sign-compare"])
             .arg("-I")
             .arg(&include)
             .arg("-I")
