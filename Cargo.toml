@@ -1,0 +1,9 @@
+[package]
+name = "vespertine-libc"
+version = "0.1.0"
+edition = "2024"
+links = "vlibc"
+
+[lib]
+test = false
+bench = false
